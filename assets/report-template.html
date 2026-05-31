@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>创业项目分析报告 - {{PROJECT_NAME}}</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9dee8;
+      --blue: #2563eb;
+      --green: #14935f;
+      --yellow: #b7791f;
+      --red: #d92d20;
+      --soft-blue: #eaf1ff;
+      --soft-green: #eaf8f1;
+      --soft-yellow: #fff7df;
+      --soft-red: #fff0ee;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    section, header.report-header {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin: 16px 0;
+    }
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 22px; border-left: 4px solid var(--blue); padding-left: 10px; }
+    h3 { font-size: 17px; }
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #fff;
+    }
+    .metric .value { font-size: 24px; font-weight: 700; }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .tag.green { color: var(--green); background: var(--soft-green); }
+    .tag.yellow { color: var(--yellow); background: var(--soft-yellow); }
+    .tag.red { color: var(--red); background: var(--soft-red); }
+    .tag.blue { color: var(--blue); background: var(--soft-blue); }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .flow-step {
+      min-width: 120px;
+      flex: 1;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: var(--soft-blue);
+      border: 1px solid #c9d9ff;
+      text-align: center;
+      font-weight: 600;
+    }
+    .arrow { color: var(--muted); font-weight: 700; }
+    .bar-row { margin: 10px 0; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 14px; }
+    .bar-track { height: 12px; border-radius: 999px; background: #eef1f5; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--blue); width: var(--pct); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.yellow { background: var(--yellow); }
+    .bar-fill.red { background: var(--red); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 9px; vertical-align: top; }
+    th { background: #f2f5f9; text-align: left; }
+    .matrix {
+      display: grid;
+      grid-template-columns: 80px repeat(3, 1fr);
+      gap: 6px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+    .matrix > div { border: 1px solid var(--line); border-radius: 6px; min-height: 78px; padding: 8px; background: #fff; }
+    .matrix .axis { background: #f2f5f9; font-weight: 700; text-align: center; display: flex; align-items: center; justify-content: center; }
+    .risk-high { background: var(--soft-red) !important; border-color: #ffc9c2 !important; }
+    .risk-mid { background: var(--soft-yellow) !important; border-color: #ffe2a8 !important; }
+    .risk-low { background: var(--soft-green) !important; border-color: #bfe9d2 !important; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .timeline .stage { border-top: 4px solid var(--blue); }
+    .note { border-left: 4px solid var(--yellow); background: var(--soft-yellow); padding: 10px 12px; border-radius: 6px; }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .grid-4, .timeline { grid-template-columns: 1fr; }
+      .arrow { display: none; }
+      h1 { font-size: 24px; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      section, header.report-header { break-inside: avoid; border-color: #cfd6e3; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="report-header">
+      <span class="tag blue">创业项目分析</span>
+      <span class="tag {{RECOMMENDATION_CLASS}}">{{RECOMMENDATION}}</span>
+      <h1>{{PROJECT_NAME}}</h1>
+      <p class="muted">{{ONE_LINER}}</p>
+      <div class="grid grid-4">
+        <div class="card metric"><div class="muted">启动成本</div><div class="value">{{STARTUP_COST}}</div></div>
+        <div class="card metric"><div class="muted">月度成本</div><div class="value">{{MONTHLY_COST}}</div></div>
+        <div class="card metric"><div class="muted">盈亏平衡点</div><div class="value">{{BREAKEVEN}}</div></div>
+        <div class="card metric"><div class="muted">失败最大成本</div><div class="value">{{FAILURE_COST}}</div></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. 项目一句话说明</h2>
+      <p>{{PROJECT_SUMMARY}}</p>
+    </section>
+
+    <section>
+      <h2>2. 项目背景与真实需求</h2>
+      <p>{{BACKGROUND_AND_DEMAND}}</p>
+      <div class="note">{{EVIDENCE_NOTE}}</div>
+    </section>
+
+    <section>
+      <h2>3. 实际落地模型</h2>
+      <p>{{OPERATING_MODEL_TEXT}}</p>
+      <div class="flow">
+        <div class="flow-step">获客</div><div class="arrow">→</div>
+        <div class="flow-step">体验/咨询</div><div class="arrow">→</div>
+        <div class="flow-step">成交</div><div class="arrow">→</div>
+        <div class="flow-step">交付</div><div class="arrow">→</div>
+        <div class="flow-step">反馈</div><div class="arrow">→</div>
+        <div class="flow-step">复购/转介绍</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 成本、投入与回报测算</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>成本结构</h3>
+          {{COST_BARS}}
+        </div>
+        <div class="card">
+          <h3>收入结构</h3>
+          {{REVENUE_BARS}}
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {{SCENARIO_CARDS}}
+      </div>
+    </section>
+
+    <section>
+      <h2>5. 持续盈利能力</h2>
+      <p>{{PROFITABILITY_TEXT}}</p>
+      <div class="flow">
+        <div class="flow-step">真实需求</div><div class="arrow">→</div>
+        <div class="flow-step">付费</div><div class="arrow">→</div>
+        <div class="flow-step">交付结果</div><div class="arrow">→</div>
+        <div class="flow-step">反馈迭代</div><div class="arrow">→</div>
+        <div class="flow-step">复购/转介绍</div><div class="arrow">→</div>
+        <div class="flow-step">资产沉淀</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 壁垒在哪里</h2>
+      <div class="grid grid-3">
+        <div class="card"><h3>当前壁垒</h3><p>{{CURRENT_MOAT}}</p></div>
+        <div class="card"><h3>6 个月壁垒</h3><p>{{SIX_MONTH_MOAT}}</p></div>
+        <div class="card"><h3>1-2 年壁垒</h3><p>{{LONG_TERM_MOAT}}</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. 竞争对手分析</h2>
+      {{COMPETITOR_TABLE}}
+    </section>
+
+    <section>
+      <h2>8. 42章经六问分析</h2>
+      <div class="grid grid-3">
+        {{SIX_QUESTIONS_CARDS}}
+      </div>
+    </section>
+
+    <section>
+      <h2>9. 风险分析</h2>
+      <div class="matrix">
+        <div class="axis">影响/概率</div><div class="axis">低</div><div class="axis">中</div><div class="axis">高</div>
+        <div class="axis">高</div><div class="risk-mid">{{RISK_HIGH_LOW}}</div><div class="risk-high">{{RISK_HIGH_MID}}</div><div class="risk-high">{{RISK_HIGH_HIGH}}</div>
+        <div class="axis">中</div><div class="risk-low">{{RISK_MID_LOW}}</div><div class="risk-mid">{{RISK_MID_MID}}</div><div class="risk-high">{{RISK_MID_HIGH}}</div>
+        <div class="axis">低</div><div class="risk-low">{{RISK_LOW_LOW}}</div><div class="risk-low">{{RISK_LOW_MID}}</div><div class="risk-mid">{{RISK_LOW_HIGH}}</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>10. 失败成本分析</h2>
+      <div class="grid grid-2">
+        <div class="card">{{FAILURE_COST_BARS}}</div>
+        <div class="card"><h3>失败后还能留下什么</h3><p>{{REUSABLE_ASSETS}}</p><h3>哪些会彻底归零</h3><p>{{SUNK_COSTS}}</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>11. 最终建议</h2>
+      <p>{{FINAL_RECOMMENDATION}}</p>
+      <div class="timeline">
+        <div class="card stage"><h3>0-30 天</h3><p>{{STAGE_1}}</p></div>
+        <div class="card stage"><h3>31-90 天</h3><p>{{STAGE_2}}</p></div>
+        <div class="card stage"><h3>3-6 个月</h3><p>{{STAGE_3}}</p></div>
+        <div class="card stage"><h3>停止条件</h3><p>{{STOP_CONDITIONS}}</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

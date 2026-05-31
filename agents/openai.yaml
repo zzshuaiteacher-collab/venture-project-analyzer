@@ -1,0 +1,7 @@
+interface:
+  display_name: "创业项目落地分析"
+  short_description: "用调研包和42章经框架生成HTML项目分析报告"
+  default_prompt: "Use $venture-project-analyzer to analyze this startup project and generate a clear HTML report."
+
+policy:
+  allow_implicit_invocation: true

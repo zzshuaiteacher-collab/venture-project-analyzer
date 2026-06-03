@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #64748b;
+      --line: #d8dee8;
+      --blue: #2563eb;
+      --green: #159947;
+      --yellow: #b7791f;
+      --red: #c2410c;
+      --soft-blue: #eaf1ff;
+      --soft-green: #e9f8ef;
+      --soft-yellow: #fff7df;
+      --soft-red: #fff0e8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    section {
+      margin-top: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      letter-spacing: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #eef3f8;
+      font-weight: 700;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .score-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 100%;
+    }
+    .score {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tag.fact { background: var(--soft-green); color: var(--green); border-color: #bde8ca; }
+    .tag.infer { background: var(--soft-blue); color: var(--blue); border-color: #bdd1ff; }
+    .tag.assume { background: var(--soft-yellow); color: var(--yellow); border-color: #f3d480; }
+    .tag.risk { background: var(--soft-red); color: var(--red); border-color: #ffc4ad; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #e5eaf0;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: var(--blue);
+      width: var(--w);
+    }
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
+      border-left: 4px solid var(--blue);
+      background: #f8fafc;
+      border-radius: 6px;
+    }
+    .map {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .map .card:nth-child(1) { border-top: 4px solid var(--blue); }
+    .map .card:nth-child(2) { border-top: 4px solid var(--green); }
+    .map .card:nth-child(3) { border-top: 4px solid var(--yellow); }
+    .map .card:nth-child(4) { border-top: 4px solid var(--red); }
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .risk-cell {
+      min-height: 82px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    .risk-cell.hot { background: var(--soft-red); border-color: #ffc4ad; }
+    .risk-cell.mid { background: var(--soft-yellow); border-color: #f3d480; }
+    .actions li { margin-bottom: 8px; }
+    @media (max-width: 820px) {
+      header, .grid-2, .grid-3, .map { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      section, .panel { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="panel">
+        <p class="meta">{{DATE}} · {{REGION}} · {{STAGE}}</p>
+        <h1>{{TITLE}}</h1>
+        <p>{{ONE_LINE_JUDGMENT}}</p>
+        <div class="tag-row">
+          <span class="tag fact">事实 {{FACT_COUNT}}</span>
+          <span class="tag infer">推测 {{INFERENCE_COUNT}}</span>
+          <span class="tag assume">假设 {{ASSUMPTION_COUNT}}</span>
+          <span class="tag risk">反证 {{COUNTEREVIDENCE_COUNT}}</span>
+        </div>
+      </div>
+      <div class="panel score-box">
+        <div class="score">{{TOTAL_SCORE}}</div>
+        <p class="meta">投资初筛总分 / 40</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>投资评分矩阵</h2>
+      <table>
+        <thead>
+          <tr><th>维度</th><th>分数</th><th>证据/反证</th><th>置信度</th></tr>
+        </thead>
+        <tbody>
+          {{SCORE_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>子赛道边界</h2>
+      <div class="grid-3">
+        <div class="card"><h3>本次研究</h3><p>{{IN_SCOPE}}</p></div>
+        <div class="card"><h3>暂不研究</h3><p>{{OUT_OF_SCOPE}}</p></div>
+        <div class="card"><h3>相邻赛道</h3><p>{{ADJACENT_MARKETS}}</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>行业时间线</h2>
+      <div class="timeline">
+        {{TIMELINE_ITEMS}}
+      </div>
+    </section>
+
+    <section>
+      <h2>玩家地图</h2>
+      <div class="map">
+        <div class="card"><h3>直接玩家</h3><p>{{DIRECT_PLAYERS}}</p></div>
+        <div class="card"><h3>间接玩家</h3><p>{{INDIRECT_PLAYERS}}</p></div>
+        <div class="card"><h3>替代方案</h3><p>{{SUBSTITUTES}}</p></div>
+        <div class="card"><h3>上下游</h3><p>{{UP_DOWN_STREAM}}</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>产业链 / 价值链</h2>
+      <div class="grid-2">
+        <div class="card"><h3>钱流向哪里</h3><p>{{MONEY_FLOW}}</p></div>
+        <div class="card"><h3>价值在哪里沉淀</h3><p>{{VALUE_CAPTURE}}</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键公司对比</h2>
+      <table>
+        <thead>
+          <tr><th>公司</th><th>定位</th><th>商业模式</th><th>优势</th><th>短板</th></tr>
+        </thead>
+        <tbody>
+          {{COMPANY_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>42章经六问</h2>
+      <div class="grid-3">
+        {{SIX_QUESTIONS_CARDS}}
+      </div>
+    </section>
+
+    <section>
+      <h2>风险矩阵</h2>
+      <div class="risk-grid">
+        {{RISK_CELLS}}
+      </div>
+    </section>
+
+    <section>
+      <h2>下一步行动</h2>
+      <ol class="actions">
+        {{NEXT_ACTIONS}}
+      </ol>
+    </section>
+
+    <section>
+      <h2>来源</h2>
+      <p class="meta">所有关键事实应在来源列表保留完整 URL 和访问日期。</p>
+      <ol>
+        {{SOURCES}}
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
